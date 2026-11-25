@@ -1,0 +1,758 @@
+/* =========================================================
+   MELLOW BEAN — style.css
+   가이드: skill.md
+   모바일 화면부터 작성 → 768px(태블릿) → 1024px(데스크톱)
+   ========================================================= */
+
+/* ---------- 1. 디자인 변수 ---------- */
+:root {
+  /* 색상 (skill.md 3장 — 이 6가지 외에는 쓰지 않음) */
+  --color-bg:       #FAF8F4;
+  --color-bg-alt:   #F2EEE7;
+  --color-text:     #1C1A17;
+  --color-text-sub: #8A847B;
+  --color-line:     #E8E3DA;
+  --color-overlay:  rgba(28, 26, 23, 0.45);
+
+  /* 글꼴 */
+  --font-display: 'Cormorant Garamond', 'Noto Serif KR', serif;
+  --font-heading: 'Noto Serif KR', serif;
+  --font-body:    'Pretendard', -apple-system, sans-serif;
+
+  /* 글자 크기 (모바일 → 데스크톱) */
+  --fs-logo:     clamp(2.25rem, 11vw, 4.5rem);              /* 36 → 72px, 작은 폰에서도 한 줄 */
+  --fs-title:    clamp(2.125rem, 1.6rem + 2.2vw, 3rem);     /* 34 → 48px */
+  --fs-subtitle: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);   /* 16 → 18px */
+  --fs-menu:     clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); /* 18 → 20px */
+  --fs-body:     clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);  /* 16 → 17px */
+  --fs-label:    0.8125rem;                                 /* 13px */
+
+  /* 간격 */
+  --max-width:     1200px;
+  --gutter:        20px;
+  --space-section: 80px;
+  --header-h:      64px;
+
+  /* 모양 */
+  --radius: 4px;
+
+  /* 움직임 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-reveal: 0.8s;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+    --space-section: 110px;
+    --header-h: 76px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --space-section: 140px;
+  }
+}
+
+/* ---------- 2. 기본 설정 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.8;
+  color: var(--color-text);
+  background: var(--color-bg);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+section[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--max-width) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---------- 3. 공통 섹션 요소 ---------- */
+.section {
+  padding: var(--space-section) 0;
+}
+
+.section--bg     { background: var(--color-bg); }
+.section--bg-alt { background: var(--color-bg-alt); }
+
+.section-head {
+  margin-bottom: clamp(48px, 6vw, 72px);
+}
+
+.section-head--center {
+  text-align: center;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section-subtitle {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-subtitle);
+  color: var(--color-text-sub);
+}
+
+.body-text {
+  margin-top: 32px;
+  max-width: 34em;
+}
+
+/* 2단 레이아웃 (About, Space) */
+.split {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.split__media {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.split__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(48px, 7vw, 100px);
+  }
+
+  .split__media img {
+    aspect-ratio: 4 / 5;
+    object-position: 40% center;
+  }
+
+  .split__media--square img {
+    aspect-ratio: 1 / 1;
+    object-position: 70% center;
+  }
+}
+
+/* 모바일에서 Space는 사진이 먼저 나오도록 */
+.split--reverse .split__media {
+  order: -1;
+}
+
+@media (min-width: 768px) {
+  .split--reverse .split__media {
+    order: 0;
+  }
+}
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-h);
+  color: var(--color-bg);
+  transition: color 0.4s var(--ease-out);
+}
+
+/* 스크롤 시 나타나는 배경 (opacity로만 전환) */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.site-header.is-scrolled,
+.site-header.is-open {
+  color: var(--color-text);
+}
+
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
+.site-header__inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__logo {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* 햄버거 버튼 (모바일) */
+.nav-toggle {
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  position: absolute;
+  left: 11px;
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.nav-toggle span:nth-child(1) { transform: translateY(-4px); }
+.nav-toggle span:nth-child(2) { transform: translateY(4px); }
+
+.site-header.is-open .nav-toggle span:nth-child(1) { transform: rotate(45deg); }
+.site-header.is-open .nav-toggle span:nth-child(2) { transform: rotate(-45deg); }
+
+/* 전체 화면 메뉴 (모바일) */
+.site-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  overflow-y: auto; /* 가로로 눕힌 휴대폰처럼 낮은 화면 대비 */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--ease-out), visibility 0.4s;
+}
+
+.site-header.is-open .site-nav {
+  opacity: 1;
+  visibility: visible;
+}
+
+.site-nav__list {
+  text-align: center;
+}
+
+.site-nav__list a {
+  display: block;
+  padding: 12px 24px;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    position: static;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: 40px;
+  }
+
+  .site-nav__list a {
+    padding: 14px 0; /* 태블릿 터치 영역 확보 (약 44px) */
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    letter-spacing: 0.15em;
+  }
+
+  .site-nav__list a::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .site-nav__list a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--color-bg);
+  text-align: center;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--gutter);
+}
+
+.hero__label {
+  font-size: var(--fs-label);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero__logo {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: var(--fs-logo);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.hero__tagline {
+  margin-top: 24px;
+  min-height: 1.8em; /* 타이핑 전에도 높이 유지 */
+  font-family: var(--font-heading);
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+}
+
+.hero__cursor {
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 400;
+  animation: blink 1s steps(1) infinite;
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 48px;
+  background: currentColor;
+}
+
+/* ---------- 6. Menu ---------- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 16px;
+}
+
+@media (min-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+}
+
+.menu-card__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.menu-card__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+/* 모바일: 이름 아래에 가격 / 태블릿 이상: 이름 옆에 가격 */
+.menu-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+@media (min-width: 768px) {
+  .menu-card__info {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
+
+.menu-card__name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-menu);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.menu-card__en {
+  margin-top: 2px;
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-sub);
+}
+
+.menu-card__price {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* 한 줄 설명: 기본은 사진 아래 (터치 기기) */
+.menu-card__desc {
+  padding-top: 12px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-text-sub);
+}
+
+/* 터치 기기에서는 설명을 이름 아래에 배치 */
+@media (hover: none) {
+  .menu-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-card__media {
+    display: contents;
+  }
+
+  .menu-card__media img {
+    border-radius: var(--radius);
+  }
+
+  .menu-card__desc {
+    order: 3;
+  }
+}
+
+/* 마우스가 있는 기기: 사진 위로 설명이 올라옴 */
+@media (hover: hover) {
+  .menu-card__desc {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 20px;
+    color: var(--color-bg);
+    background: var(--color-overlay);
+    opacity: 0;
+    transform: translateY(100%);
+    transition: transform 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
+  }
+
+  .menu-card:hover .menu-card__media img {
+    transform: scale(1.08);
+  }
+
+  .menu-card:hover .menu-card__desc {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 7. Space ---------- */
+.feature-list {
+  margin-top: 32px;
+  border-top: 1px solid var(--color-line);
+}
+
+.feature-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-heading);
+}
+
+/* ---------- 8. Visit ---------- */
+.visit {
+  display: grid;
+  gap: 40px;
+}
+
+/* 태블릿 세로까지는 정보 → 지도 순서로 쌓고, 1024px부터 2단 */
+@media (min-width: 1024px) {
+  .visit {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(48px, 7vw, 100px);
+    align-items: center;
+  }
+}
+
+.visit__info {
+  border-top: 1px solid var(--color-line);
+}
+
+.visit__row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+@media (min-width: 768px) {
+  .visit__row {
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+  }
+}
+
+.visit__row dt {
+  padding-top: 3px;
+  font-size: var(--fs-label);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-sub);
+}
+
+.visit__row a {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.visit__note {
+  font-size: 0.875rem;
+  color: var(--color-text-sub);
+}
+
+/* 지도 이미지 — 빨간 원 표시가 잘리지 않도록 자르지 않고 전체를 보여줌 */
+.visit__map {
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.visit__map img {
+  width: 100%;
+  height: auto;
+}
+
+.visit__map-hint {
+  margin-top: 10px;
+  font-size: var(--fs-label);
+  color: var(--color-text-sub);
+  text-align: right;
+}
+
+/* 넓은 화면에서는 지도가 충분히 커서 안내 문구 숨김 */
+@media (min-width: 1024px) {
+  .visit__map-hint {
+    display: none;
+  }
+}
+
+/* ---------- 9. Footer ---------- */
+.site-footer {
+  padding: 64px 0;
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+.site-footer__logo {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.site-footer__tagline {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--color-text-sub);
+}
+
+.site-footer__meta {
+  font-size: 0.875rem;
+  color: var(--color-text-sub);
+}
+
+@media (min-width: 768px) {
+  .site-footer__meta {
+    text-align: right;
+  }
+}
+
+/* =========================================================
+   10. 움직임 (skill.md 8장)
+   ========================================================= */
+
+/* (1) 인트로 */
+.hero__bg {
+  animation: hero-zoom 6s var(--ease-out) both;
+}
+
+.intro-item {
+  animation: fade-up 0.8s var(--ease-out) both;
+}
+
+.hero__label.intro-item { animation-delay: 0.2s; }
+.hero__logo.intro-item  { animation-delay: 0.5s; }
+
+@keyframes hero-zoom {
+  from { transform: scale(1.1); }
+  to   { transform: scale(1); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* (2) 스크롤 등장 — JS가 켜져 있을 때만 숨김 */
+.js [data-reveal],
+.js [data-reveal-group] > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+}
+
+.js [data-reveal].is-visible,
+.js [data-reveal-group].is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* (3) 메뉴 카드 호버는 6장 Menu 참고 */
+
+/* 움직임 줄이기 설정 시 모든 효과 끄기 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js [data-reveal],
+  .js [data-reveal-group] > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .menu-card:hover .menu-card__media img {
+    transform: none;
+  }
+}

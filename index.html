@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MELLOW BEAN — 천천히, 부드럽게 머무는 시간</title>
+  <meta name="description" content="멜로우빈은 서두르지 않는 커피를 내리는 동네 카페입니다.">
+
+  <!-- 웹폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <!-- JS가 켜져 있을 때만 애니메이션용 숨김 상태를 적용 -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ========== Header ========== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#top" class="site-header__logo">MELLOW BEAN</a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <ul class="site-nav__list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#space">Space</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ========== Hero ========== -->
+    <section class="hero" aria-label="소개">
+      <img class="hero__bg" src="images/cafe-interior.jpg" alt="식물과 큰 창이 있는 밝은 멜로우빈 매장 내부">
+      <div class="hero__content">
+        <p class="hero__label intro-item">Specialty Coffee &amp; Dessert</p>
+        <h1 class="hero__logo intro-item">MELLOW BEAN</h1>
+        <p class="hero__tagline" aria-label="천천히, 부드럽게 머무는 시간">
+          <span class="hero__typing" id="heroTyping" data-text="천천히, 부드럽게 머무는 시간" aria-hidden="true"></span><span class="hero__cursor" aria-hidden="true">|</span>
+        </p>
+      </div>
+      <a href="#about" class="hero__scroll" aria-label="아래로 스크롤">
+        <span>Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section class="section section--bg" id="about">
+      <div class="container split">
+        <div class="split__media" data-reveal>
+          <img src="images/pour-over-coffee.jpg" srcset="images/pour-over-coffee-600.jpg 600w, images/pour-over-coffee.jpg 1200w" sizes="(min-width: 768px) 800px, 100vw" alt="바리스타가 핸드드립으로 커피를 내리는 모습" loading="lazy">
+        </div>
+        <div class="split__text">
+          <h2 class="section-title" data-reveal>Our Story</h2>
+          <p class="section-subtitle" data-reveal>한 잔에 담는 느린 마음</p>
+          <p class="body-text" data-reveal>
+            멜로우빈은 '부드러운 콩'이라는 이름처럼, 서두르지 않는 커피를 내립니다.
+            매일 아침 그날 쓸 원두를 직접 고르고, 한 잔 한 잔 손으로 천천히 내려
+            커피 본연의 단맛과 향을 살립니다. 바쁜 하루 속 잠시 쉬어가는 자리가 되고 싶습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Menu ========== -->
+    <section class="section section--bg-alt" id="menu">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <h2 class="section-title" data-reveal>Menu</h2>
+          <p class="section-subtitle" data-reveal>멜로우빈의 시그니처</p>
+        </header>
+
+        <ul class="menu-grid" data-reveal-group>
+          <li class="menu-card">
+            <div class="menu-card__media">
+              <img src="images/cafe-latte.jpg" srcset="images/cafe-latte-600.jpg 600w, images/cafe-latte.jpg 1200w" sizes="(min-width: 1024px) 400px, 75vw" alt="잎 모양 라떼아트가 올라간 유리잔 카페라떼" loading="lazy">
+              <p class="menu-card__desc">고소한 우유와 에스프레소의 부드러운 조화</p>
+            </div>
+            <div class="menu-card__info">
+              <div>
+                <h3 class="menu-card__name">카페라떼</h3>
+                <p class="menu-card__en">Cafe Latte</p>
+              </div>
+              <p class="menu-card__price">5,500</p>
+            </div>
+          </li>
+          <li class="menu-card">
+            <div class="menu-card__media">
+              <img src="images/strawberry-latte.jpg" srcset="images/strawberry-latte-600.jpg 600w, images/strawberry-latte.jpg 875w" sizes="(min-width: 1024px) 400px, 75vw" alt="생딸기를 올린 분홍빛 딸기라떼" loading="lazy">
+              <p class="menu-card__desc">직접 만든 딸기청으로 만든 달콤한 한 잔</p>
+            </div>
+            <div class="menu-card__info">
+              <div>
+                <h3 class="menu-card__name">딸기라떼</h3>
+                <p class="menu-card__en">Strawberry Latte</p>
+              </div>
+              <p class="menu-card__price">6,500</p>
+            </div>
+          </li>
+          <li class="menu-card">
+            <div class="menu-card__media">
+              <img src="images/lemon-ade.jpg" srcset="images/lemon-ade-600.jpg 600w, images/lemon-ade.jpg 904w" sizes="(min-width: 1024px) 400px, 75vw" alt="줄무늬 빨대를 꽂은 노란 레몬에이드" loading="lazy">
+              <p class="menu-card__desc">상큼한 레몬과 탄산의 청량함</p>
+            </div>
+            <div class="menu-card__info">
+              <div>
+                <h3 class="menu-card__name">레몬에이드</h3>
+                <p class="menu-card__en">Lemon Ade</p>
+              </div>
+              <p class="menu-card__price">6,000</p>
+            </div>
+          </li>
+          <li class="menu-card">
+            <div class="menu-card__media">
+              <img src="images/tiramisu.jpg" srcset="images/tiramisu-600.jpg 600w, images/tiramisu.jpg 1200w" sizes="(min-width: 1024px) 400px, 75vw" alt="초콜릿 장식을 올린 수제 티라미수" loading="lazy">
+              <p class="menu-card__desc">진한 에스프레소를 머금은 수제 티라미수</p>
+            </div>
+            <div class="menu-card__info">
+              <div>
+                <h3 class="menu-card__name">티라미수</h3>
+                <p class="menu-card__en">Tiramisu</p>
+              </div>
+              <p class="menu-card__price">7,000</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== Space ========== -->
+    <section class="section section--bg" id="space">
+      <div class="container split split--reverse">
+        <div class="split__text">
+          <h2 class="section-title" data-reveal>Space</h2>
+          <p class="section-subtitle" data-reveal>햇살이 머무는 자리</p>
+          <p class="body-text" data-reveal>
+            큰 창으로 햇살이 들어오는 창가 자리, 초록 식물과 작은 꽃이 놓인 테이블.
+            커피 한 잔과 쿠키 하나로 충분한 오후를 보내보세요.
+          </p>
+          <ul class="feature-list" data-reveal-group>
+            <li>창가 좌석</li>
+            <li>반려식물 가득한 공간</li>
+            <li>무료 Wi-Fi &amp; 콘센트</li>
+          </ul>
+        </div>
+        <div class="split__media split__media--square" data-reveal>
+          <img src="images/latte-cookie-set.jpg" srcset="images/latte-cookie-set-600.jpg 600w, images/latte-cookie-set.jpg 1200w" sizes="(min-width: 768px) 800px, 100vw" alt="창가 테이블 위 라떼와 쿠키, 작은 꽃병" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Visit ========== -->
+    <!-- 매장 정보(가상)는 이 섹션에만 모아 둡니다. 실제 정보로 바꿀 때 여기만 수정하세요. -->
+    <section class="section section--bg-alt" id="visit">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <h2 class="section-title" data-reveal>Visit Us</h2>
+          <p class="section-subtitle" data-reveal>멜로우빈으로 오시는 길</p>
+        </header>
+
+        <div class="visit">
+          <dl class="visit__info" data-reveal-group>
+            <div class="visit__row">
+              <dt>Address</dt>
+              <dd>서울시 마포구 멜로우길 12, 1층</dd>
+            </div>
+            <div class="visit__row">
+              <dt>Hours</dt>
+              <dd>매일 10:00 – 21:00<br><span class="visit__note">라스트오더 20:30</span></dd>
+            </div>
+            <div class="visit__row">
+              <dt>Closed</dt>
+              <dd>매주 월요일</dd>
+            </div>
+            <div class="visit__row">
+              <dt>Tel</dt>
+              <dd><a href="tel:02-1234-5678">02-1234-5678</a></dd>
+            </div>
+            <div class="visit__row">
+              <dt>Instagram</dt>
+              <dd><a href="#" class="instagram-link">@mellowbean.cafe</a></dd>
+            </div>
+          </dl>
+
+          <div data-reveal>
+            <figure class="visit__map">
+              <a href="images/cafe-map.jpg" target="_blank" rel="noopener" aria-label="지도 크게 보기 (새 창)">
+                <img src="images/cafe-map.jpg" alt="멜로우빈 위치 지도 — 반월당역 북쪽, 빨간 원으로 표시된 곳" loading="lazy">
+              </a>
+            </figure>
+            <p class="visit__map-hint">지도를 누르면 크게 볼 수 있어요</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <p class="site-footer__logo">MELLOW BEAN</p>
+        <p class="site-footer__tagline">Slow coffee, mellow moments.</p>
+      </div>
+      <div class="site-footer__meta">
+        <a href="#" class="instagram-link">Instagram @mellowbean.cafe</a>
+        <p>&copy; 2026 MELLOW BEAN</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
