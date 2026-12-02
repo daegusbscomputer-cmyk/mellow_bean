@@ -83,60 +83,10 @@
           <p class="section-subtitle" data-reveal>멜로우빈의 시그니처</p>
         </header>
 
-        <ul class="menu-grid" data-reveal-group>
-          <li class="menu-card">
-            <div class="menu-card__media">
-              <img src="images/cafe-latte.jpg" srcset="images/cafe-latte-600.jpg 600w, images/cafe-latte.jpg 1200w" sizes="(min-width: 1024px) 400px, 75vw" alt="잎 모양 라떼아트가 올라간 유리잔 카페라떼" loading="lazy">
-              <p class="menu-card__desc">고소한 우유와 에스프레소의 부드러운 조화</p>
-            </div>
-            <div class="menu-card__info">
-              <div>
-                <h3 class="menu-card__name">카페라떼</h3>
-                <p class="menu-card__en">Cafe Latte</p>
-              </div>
-              <p class="menu-card__price">5,500</p>
-            </div>
-          </li>
-          <li class="menu-card">
-            <div class="menu-card__media">
-              <img src="images/strawberry-latte.jpg" srcset="images/strawberry-latte-600.jpg 600w, images/strawberry-latte.jpg 875w" sizes="(min-width: 1024px) 400px, 75vw" alt="생딸기를 올린 분홍빛 딸기라떼" loading="lazy">
-              <p class="menu-card__desc">직접 만든 딸기청으로 만든 달콤한 한 잔</p>
-            </div>
-            <div class="menu-card__info">
-              <div>
-                <h3 class="menu-card__name">딸기라떼</h3>
-                <p class="menu-card__en">Strawberry Latte</p>
-              </div>
-              <p class="menu-card__price">6,500</p>
-            </div>
-          </li>
-          <li class="menu-card">
-            <div class="menu-card__media">
-              <img src="images/lemon-ade.jpg" srcset="images/lemon-ade-600.jpg 600w, images/lemon-ade.jpg 904w" sizes="(min-width: 1024px) 400px, 75vw" alt="줄무늬 빨대를 꽂은 노란 레몬에이드" loading="lazy">
-              <p class="menu-card__desc">상큼한 레몬과 탄산의 청량함</p>
-            </div>
-            <div class="menu-card__info">
-              <div>
-                <h3 class="menu-card__name">레몬에이드</h3>
-                <p class="menu-card__en">Lemon Ade</p>
-              </div>
-              <p class="menu-card__price">6,000</p>
-            </div>
-          </li>
-          <li class="menu-card">
-            <div class="menu-card__media">
-              <img src="images/tiramisu.jpg" srcset="images/tiramisu-600.jpg 600w, images/tiramisu.jpg 1200w" sizes="(min-width: 1024px) 400px, 75vw" alt="초콜릿 장식을 올린 수제 티라미수" loading="lazy">
-              <p class="menu-card__desc">진한 에스프레소를 머금은 수제 티라미수</p>
-            </div>
-            <div class="menu-card__info">
-              <div>
-                <h3 class="menu-card__name">티라미수</h3>
-                <p class="menu-card__en">Tiramisu</p>
-              </div>
-              <p class="menu-card__price">7,000</p>
-            </div>
-          </li>
-        </ul>
+        <!-- 메뉴 카드는 Supabase의 menus 표에서 불러와 js/menu.js가 채웁니다 -->
+        <ul class="menu-grid" id="menuGrid" data-reveal-group></ul>
+        <p class="menu-status" id="menuStatus" role="status">메뉴를 불러오는 중입니다…</p>
+        <nav class="pagination" id="menuPagination" aria-label="메뉴 페이지" hidden></nav>
       </div>
     </section>
 
@@ -223,6 +173,28 @@
     </div>
   </footer>
 
+  <!-- ========== 메뉴 상세 팝업 ========== -->
+  <dialog class="menu-modal" id="menuModal" aria-labelledby="menuModalName">
+    <button class="menu-modal__close" id="menuModalClose" type="button" aria-label="닫기">
+      <span></span>
+      <span></span>
+    </button>
+    <div class="menu-modal__inner">
+      <div class="menu-modal__media">
+        <img id="menuModalImage" alt="">
+      </div>
+      <div class="menu-modal__body">
+        <p class="menu-modal__label">Menu</p>
+        <h3 class="menu-modal__name" id="menuModalName"></h3>
+        <p class="menu-modal__en" id="menuModalEn"></p>
+        <p class="menu-modal__price" id="menuModalPrice"></p>
+        <p class="menu-modal__desc" id="menuModalDesc"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
 </body>
 </html>

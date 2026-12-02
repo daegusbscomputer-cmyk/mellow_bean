@@ -25,13 +25,18 @@ description: MELLOW BEAN 카페 원페이지 웹사이트 제작 가이드. 이 
 ## 2. 기술 규칙
 
 - 순수 **HTML + CSS + JavaScript**만 사용한다. 프레임워크·라이브러리(React, Bootstrap, jQuery 등)는 쓰지 않는다.
-- 외부에서 불러오는 것은 **웹폰트만** 허용한다.
+- 외부에서 불러오는 것은 **웹폰트**와 **Supabase 메뉴 데이터**만 허용한다.
+  - Supabase는 라이브러리(supabase-js) 없이 브라우저 기본 `fetch`로 REST API를 호출한다.
+  - 사이트에는 공개용 키(Publishable / anon)만 넣는다. secret·service_role 키는 절대 넣지 않는다.
 - 파일 구조:
   ```
   index.html
   css/style.css
-  js/main.js
+  js/config.js       ← Supabase 주소와 공개용 키
+  js/main.js         ← 헤더, 모바일 메뉴, 인트로, 스크롤 효과
+  js/menu.js         ← 메뉴 불러오기, 페이지 번호, 상세 팝업
   images/            ← 웹용 이미지 (originals/ 폴더는 사용하지 않음)
+  sql/               ← Supabase SQL Editor에 붙여넣을 SQL 파일
   ```
 - 모든 색상·글꼴·간격은 `:root`의 CSS 변수로 정의하고, 본문 CSS에서는 변수만 사용한다.
 - 시맨틱 태그를 사용한다: `header`, `nav`, `main`, `section`, `footer`.
@@ -114,17 +119,34 @@ description: MELLOW BEAN 카페 원페이지 웹사이트 제작 가이드. 이 
   > 매일 아침 그날 쓸 원두를 직접 고르고, 한 잔 한 잔 손으로 천천히 내려
   > 커피 본연의 단맛과 향을 살립니다. 바쁜 하루 속 잠시 쉬어가는 자리가 되고 싶습니다.
 
-### Menu — `MENU` / 사진 카드 4개
+### Menu — `MENU` / Supabase에서 불러오는 사진 카드
 - 부제: `멜로우빈의 시그니처`
-- 카드 배치: 모바일 2열, 데스크톱 4열.
-- 카드 = 사진(세로 4:5 비율, `object-fit: cover`) + 메뉴 이름 + 가격 + 한 줄 설명.
+- **메뉴 내용은 HTML에 쓰지 않는다.** Supabase `menus` 표에서 `is_active = true`인 메뉴를 `sort_order` 순서로 불러와 `js/menu.js`가 그린다.
+- 메뉴 추가·수정·숨기기·삭제는 SQL로 한다 (`sql/02_manage_menus.sql` 참고).
+- 카드 배치: 휴대폰 2열 → 태블릿 3열 → 데스크톱 4열. 넘치면 다음 줄로.
+- **한 페이지에 12개.** 12개를 넘으면 아래에 페이지 번호 `‹ 1 2 … ›`를 보여준다 (1페이지뿐이면 숨김).
+  - 페이지 버튼: 44px 정사각, 검정 테두리. 현재 페이지는 검정 배경 + 흰 글자.
+  - 페이지를 바꾸면 Menu 섹션 맨 위로 스크롤하고, 카드 등장 효과를 다시 재생한다.
+- 카드 = 사진(세로 4:5 비율, `object-fit: cover`) + 메뉴 이름 + 영문 이름 + 가격 + 한 줄 설명.
+- 사진 경로가 비었거나 틀리면 연한 베이지(`--color-line`) 빈 칸을 보여준다.
+- **카드 어디를 눌러도 상세 팝업**이 열린다 (`<dialog>` 사용).
+  - 팝업 = 큰 사진 + `MENU` 라벨 + 이름 + 영문 이름 + 가격 + 설명.
+  - 데스크톱은 사진·글 2단, 휴대폰은 사진 위·글 아래.
+  - 닫기: × 버튼, 바깥 어두운 영역 클릭, ESC 키.
+- DB에서 온 글자는 `textContent`로만 넣는다 (HTML로 해석하지 않음).
+- 불러오는 중 / 오류 / 메뉴 없음 상태에는 안내 문구를 가운데 작게 보여준다.
 
-| 사진 | 메뉴 이름 | 영문 | 가격 | 한 줄 설명 |
-|---|---|---|---|---|
-| cafe-latte.jpg | 카페라떼 | Cafe Latte | 5,500 | 고소한 우유와 에스프레소의 부드러운 조화 |
-| strawberry-latte.jpg | 딸기라떼 | Strawberry Latte | 6,500 | 직접 만든 딸기청으로 만든 달콤한 한 잔 |
-| lemon-ade.jpg | 레몬에이드 | Lemon Ade | 6,000 | 상큼한 레몬과 탄산의 청량함 |
-| tiramisu.jpg | 티라미수 | Tiramisu | 7,000 | 진한 에스프레소를 머금은 수제 티라미수 |
+`menus` 표의 칸:
+
+| 칸 | 뜻 | 예 |
+|---|---|---|
+| name_ko | 메뉴 이름 (한글) | 카페라떼 |
+| name_en | 메뉴 이름 (영문) | Cafe Latte |
+| price | 가격 (숫자) | 5500 → 화면에는 5,500 |
+| description | 한 줄 설명 (카드·팝업에 표시) | 고소한 우유와… |
+| image_path | 사진 경로 | images/cafe-latte.jpg |
+| sort_order | 보이는 순서 (작은 숫자가 앞) | 1 |
+| is_active | 판매 중이면 true, 숨기면 false | true |
 
 ### Space — `SPACE` / `images/latte-cookie-set.jpg`
 - 2단: 왼쪽 글, 오른쪽 큰 사진 (About과 반대 방향으로 배치해 단조로움을 피한다).
@@ -156,7 +178,7 @@ description: MELLOW BEAN 카페 원페이지 웹사이트 제작 가이드. 이 
 
 ## 8. 움직임 (애니메이션)
 
-"화려하게"로 정했지만 **아래 3가지만** 쓴다. 슬라이드쇼·패럴랙스는 쓰지 않는다.
+"화려하게"로 정했지만 **아래 4가지만** 쓴다. 슬라이드쇼·패럴랙스는 쓰지 않는다.
 
 1. **인트로 (Hero, 페이지를 열 때)**
    - 라벨 → 로고 순서로 아래에서 위로 페이드인 (각 0.8초, 0.3초 간격)
@@ -173,6 +195,10 @@ description: MELLOW BEAN 카페 원페이지 웹사이트 제작 가이드. 이 
    - 사진 아래쪽에서 반투명 검정 막과 함께 한 줄 설명이 스르르 올라온다.
    - 터치 기기(`@media (hover: none)`)에서는 호버가 없으므로 설명을 사진 아래에 항상 보여준다.
 
+4. **메뉴 상세 팝업**
+   - 열 때: 배경이 어두워지며(0.5초) 팝업이 아래에서 올라오며 페이드인 (0.5초)
+   - 닫을 때: 살짝 내려가며 사라진 뒤(0.3초) 닫힌다.
+
 공통 규칙:
 - 움직임은 `ease-out` 계열로 부드럽게 한다. 통통 튀는 효과(bounce)는 쓰지 않는다.
 - `transform`과 `opacity`만 움직인다 (화면이 버벅이지 않게).
@@ -184,20 +210,21 @@ description: MELLOW BEAN 카페 원페이지 웹사이트 제작 가이드. 이 
 |---|---|
 | cafe-interior.jpg | Hero 배경 |
 | pour-over-coffee.jpg | About |
-| cafe-latte.jpg, strawberry-latte.jpg, lemon-ade.jpg, tiramisu.jpg | Menu 카드 |
+| (Supabase `image_path`) | Menu 카드·팝업 — 새 메뉴 사진은 `images/`에 넣고 경로를 SQL에 적는다 |
 | latte-cookie-set.jpg | Space |
 | cafe-map.jpg | Visit 지도 (빨간 원 표시는 originals/cafe-map.jpg에 덧그린 것) |
 
-- 사진 하나는 한 곳에서만 쓴다.
+- 사진 하나는 한 곳에서만 쓴다. (메뉴 사진은 예외: 팝업에서 같은 사진을 크게 보여준다)
 - `images/originals/`의 원본 파일은 사이트에서 참조하지 않는다.
-- 메뉴·About·Space 사진은 가로 600px 작은 버전(`이름-600.jpg`)을 함께 만들어 `srcset`으로 연결한다. 휴대폰은 작은 사진을 받는다.
+- About·Space 사진은 가로 600px 작은 버전(`이름-600.jpg`)을 함께 만들어 `srcset`으로 연결한다. 휴대폰은 작은 사진을 받는다.
+- 메뉴 사진은 Supabase에 적힌 경로 하나만 쓴다 (작은 버전 없음). 새 메뉴 사진도 가로 1200px 이하 JPG로 줄여서 넣는다.
 
 ## 10. 반응형 기준
 
 | 화면 | 너비 | 주요 변화 |
 |---|---|---|
 | 휴대폰 | ~767px | 1단, 햄버거 메뉴, 메뉴 카드 2열(가격은 이름 아래) |
-| 태블릿 세로 | 768~1023px | About·Space 2단, 메뉴 카드 2열, Visit는 1단(지도 크게) |
+| 태블릿 세로 | 768~1023px | About·Space 2단, 메뉴 카드 3열, Visit는 1단(지도 크게) |
 | 태블릿 가로·데스크톱 | 1024px~ | 메뉴 카드 4열, Visit 2단 |
 
 - 터치 기기(`hover: none`)는 화면 크기와 관계없이 메뉴 설명을 항상 보여준다.
